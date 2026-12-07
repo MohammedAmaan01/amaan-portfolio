@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { useState } from "react";
-import { siteConfig } from "@/data/site";
+import { emailComposeUrl, siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialLink } from "@/components/ui/SocialLink";
@@ -67,7 +67,7 @@ export function Contact() {
 
             <div className="relative">
               <div className="flex items-center gap-3">
-                <span className="eyebrow text-blue/90">08</span>
+                <span className="eyebrow text-blue">08</span>
                 <span aria-hidden className="h-px w-8 bg-line-strong" />
                 <span className="eyebrow">Contact</span>
               </div>
@@ -87,8 +87,8 @@ export function Contact() {
                   </p>
 
                   <div className="mt-7 flex flex-wrap items-center gap-3">
-                    {siteConfig.email ? (
-                      <Button href={`mailto:${siteConfig.email}`}>
+                    {emailComposeUrl ? (
+                      <Button href={emailComposeUrl} external>
                         Email me
                         <ArrowUpRight
                           aria-hidden

@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Cursor } from "@/components/layout/Cursor";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { ScrollAmbience } from "@/components/layout/ScrollAmbience";
 import "./globals.css";
 
 const inter = Inter({
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: siteConfig.name,
-    title: "Mohammed Amaan — I build things, explore ideas & share what I learn.",
+    title: "Mohammed Amaan — I Build Things, Explore Ideas & Share What I Learn.",
     description: siteConfig.description,
   },
   twitter: {
@@ -127,12 +128,15 @@ export default function RootLayout({
         </a>
 
         <div aria-hidden className="noise-layer" />
+        <ScrollAmbience />
         <ScrollProgress />
         <Cursor />
         <CommandPalette />
         <Navbar />
 
-        <main id="main">{children}</main>
+        <main id="main" className="relative z-10">
+          {children}
+        </main>
         <Footer />
 
         <script

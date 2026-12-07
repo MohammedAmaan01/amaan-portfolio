@@ -91,9 +91,9 @@ export default function OpenGraphImage() {
               maxWidth: 940,
             }}
           >
-            <span>I build things,</span>
+            <span>I Build Things,</span>
             <span>
-              explore{" "}
+              Explore{" "}
               <span
                 style={{
                   backgroundImage: "linear-gradient(100deg, #B7C5FF, #477BFF, #965CFF)",
@@ -103,9 +103,9 @@ export default function OpenGraphImage() {
               >
                 ideas
               </span>{" "}
-              &amp; share
+              &amp; Share
             </span>
-            <span>what I learn.</span>
+            <span>What I Learn.</span>
           </div>
         </div>
 

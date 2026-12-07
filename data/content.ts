@@ -5,8 +5,8 @@ export type ContentTheme = {
 
 export const contentThemes: ContentTheme[] = [
   {
-    title: "Communication",
-    description: "Saying the thing clearly, without dressing it up.",
+    title: "Entrepreneurship",
+    description: "Insights from building, shipping and starting up.",
   },
   {
     title: "Public speaking",
@@ -17,8 +17,8 @@ export const contentThemes: ContentTheme[] = [
     description: "Presence is practice, not personality.",
   },
   {
-    title: "Psychology & behaviour",
-    description: "Why people do the things they do, applied to real life.",
+    title: "Communication",
+    description: "Saying the thing clearly, without dressing it up.",
   },
   {
     title: "Confidence & articulation",
@@ -47,7 +47,7 @@ export const videoSlots: VideoSlot[] = [
   {
     id: "slot-01",
     index: "01",
-    category: "Communication",
+    category: "Entrepreneurship",
     youtubeId: null,
     title: null,
     description: null,
@@ -63,7 +63,7 @@ export const videoSlots: VideoSlot[] = [
   {
     id: "slot-03",
     index: "03",
-    category: "Psychology",
+    category: "Communication",
     youtubeId: null,
     title: null,
     description: null,

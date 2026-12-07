@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { navLinks, sectionLinks, siteConfig } from "@/data/site";
 import { openCommandMenu } from "@/lib/command";
 import { useActiveSection } from "@/lib/useActiveSection";
@@ -13,7 +14,13 @@ import { SocialLink } from "@/components/ui/SocialLink";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const active = useActiveSection(navLinks.map((link) => link.href.slice(1)));
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const prefix = onHome ? "" : "/";
+  const active = useActiveSection(
+    navLinks.map((link) => link.href.slice(1)),
+    onHome,
+  );
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
@@ -52,7 +59,7 @@ export function Navbar() {
             )}
           >
             <a
-              href="#home"
+              href={onHome ? "#home" : "/"}
               className="group flex items-center gap-2.5 rounded-full py-1 pr-2"
               aria-label="AMAAN. Portfolio 26 — home"
             >
@@ -75,7 +82,7 @@ export function Navbar() {
                 return (
                   <a
                     key={link.href}
-                    href={link.href}
+                    href={`${prefix}${link.href}`}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "relative rounded-full px-3 py-2 text-[13px] transition-colors duration-300",
@@ -111,7 +118,7 @@ export function Navbar() {
               </button>
 
               <a
-                href="#contact"
+                href={`${prefix}#contact`}
                 className="hidden items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-[12px] font-medium text-ink transition-colors duration-300 hover:bg-white sm:inline-flex"
               >
                 Let&apos;s talk
@@ -164,7 +171,7 @@ export function Navbar() {
                 {sectionLinks.map((link, index) => (
                   <motion.a
                     key={link.href}
-                    href={link.href}
+                    href={`${prefix}${link.href}`}
                     onClick={() => setMenuOpen(false)}
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}

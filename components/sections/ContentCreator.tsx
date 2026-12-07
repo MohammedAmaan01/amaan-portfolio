@@ -253,7 +253,7 @@ export function ContentCreator() {
           index="04"
           label="Content"
           title="Ideas worth sharing."
-          description="Communication, stage presence and the psychology of being understood — shared in public, not saved for later."
+          description="Entrepreneurship, stage presence and the craft of being understood — shared in public, not saved for later."
         />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">

@@ -21,7 +21,7 @@ export function SectionHeading({
     <div className={cn("mb-12 md:mb-16", className)}>
       <Reveal>
         <div className="flex items-center gap-3">
-          <span className="eyebrow text-blue/90">{index}</span>
+          <span className="eyebrow text-blue">{index}</span>
           <span aria-hidden className="h-px w-8 bg-line-strong" />
           <span className="eyebrow">{label}</span>
         </div>

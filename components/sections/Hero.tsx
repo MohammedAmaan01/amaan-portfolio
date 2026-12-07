@@ -1,12 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { HeroVisual } from "@/components/ui/HeroVisual";
 import { SocialLink } from "@/components/ui/SocialLink";
+import { useHydrated } from "@/lib/useHydrated";
 import { cn } from "@/lib/utils";
 
 function Rise({
@@ -23,9 +29,13 @@ function Rise({
   return (
     <motion.span
       className={cn("block", className)}
-      initial={reduceMotion ? false : { y: "118%" }}
+      initial={{ y: "118%" }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.95, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.95,
+        delay: reduceMotion ? 0 : delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
     </motion.span>
@@ -35,13 +45,23 @@ function Rise({
 const identities = ["Techie", "Founder", "Content Creator"];
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
+  const hydrated = useHydrated();
+  const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = hydrated && Boolean(prefersReducedMotion);
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -54]);
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, 72]);
   const heroSocials = siteConfig.socials.filter((social) =>
     ["GitHub", "LinkedIn"].includes(social.label),
   );
 
   return (
     <section
+      ref={heroRef}
       id="home"
       className="relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-20 lg:pt-32"
     >
@@ -53,11 +73,17 @@ export function Hero() {
 
       <div className="container-page relative w-full">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-8 xl:col-span-8">
+          <motion.div
+            style={reduceMotion ? undefined : { y: copyY }}
+            className="lg:col-span-8 xl:col-span-8"
+          >
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.7,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="flex flex-wrap items-center gap-x-3 gap-y-2"
             >
               <span className="relative flex h-1.5 w-1.5">
@@ -74,22 +100,26 @@ export function Hero() {
 
             <h1 className="mt-7 font-display text-[clamp(2.15rem,6.2vw,5.4rem)] font-medium leading-[0.99] tracking-[-0.045em]">
               <span className="block overflow-hidden pb-[0.07em]">
-                <Rise>I build things,</Rise>
+                <Rise>I Build Things,</Rise>
               </span>
               <span className="block overflow-hidden pb-[0.07em]">
                 <Rise delay={0.08} className="text-gradient">
-                  explore ideas
+                  Explore Ideas
                 </Rise>
               </span>
               <span className="block overflow-hidden pb-[0.07em]">
-                <Rise delay={0.16}>&amp; share what I learn.</Rise>
+                <Rise delay={0.16}>&amp; Share What I Learn.</Rise>
               </span>
             </h1>
 
             <motion.p
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.8,
+                delay: reduceMotion ? 0 : 0.34,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="mt-7 max-w-[34rem] text-[0.95rem] leading-relaxed text-muted md:text-base"
             >
               Exploring the intersection of technology, engineering,
@@ -97,9 +127,13 @@ export function Hero() {
             </motion.p>
 
             <motion.ul
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.8,
+                delay: reduceMotion ? 0 : 0.42,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="mt-7 flex flex-wrap gap-2"
               aria-label="Identities"
             >
@@ -117,9 +151,13 @@ export function Hero() {
             </motion.ul>
 
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.8,
+                delay: reduceMotion ? 0 : 0.5,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
               <Button href="#tech">
@@ -136,9 +174,12 @@ export function Hero() {
             </motion.div>
 
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.72 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.9,
+                delay: reduceMotion ? 0 : 0.72,
+              }}
               className="mt-9 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7"
             >
               <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted/80">
@@ -157,12 +198,17 @@ export function Hero() {
                 ))}
               </div>
             </motion.div>
-          </div>
+          </motion.div>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
+            style={reduceMotion ? undefined : { y: visualY }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: reduceMotion ? 0 : 1.1,
+              delay: reduceMotion ? 0 : 0.2,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="relative lg:col-span-4 xl:col-span-4"
           >
             <HeroVisual />

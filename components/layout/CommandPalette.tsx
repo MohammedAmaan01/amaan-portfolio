@@ -16,11 +16,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { sectionLinks, siteConfig } from "@/data/site";
+import { emailComposeUrl, sectionLinks, siteConfig } from "@/data/site";
 import { OPEN_COMMAND_EVENT } from "@/lib/command";
 import { useDialog } from "@/lib/useDialog";
 import { cn } from "@/lib/utils";
 import { BrandIcon } from "@/components/ui/BrandIcons";
+import { useRouter } from "next/navigation";
 
 type CommandItem = {
   id: string;
@@ -36,6 +37,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
 
   const close = useCallback(() => {
     setOpen(false);
@@ -81,10 +83,15 @@ export function CommandPalette() {
   const commands = useMemo<CommandItem[]>(() => {
     const goTo = (hash: string) => {
       setOpen(false);
+      const target = document.getElementById(hash);
+
+      if (!target) {
+        router.push(`/#${hash}`);
+        return;
+      }
+
       window.setTimeout(() => {
-        document
-          .getElementById(hash)
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 80);
     };
 
@@ -96,6 +103,20 @@ export function CommandPalette() {
       icon: <Hash aria-hidden className="h-4 w-4" />,
       run: () => goTo(link.href.slice(1)),
     }));
+
+    const caseStudies = [
+      {
+        id: "case-seatrace",
+        label: "SeaTrace — case study",
+        group: "Projects",
+        hint: "AI · SAR",
+        icon: <Hash aria-hidden className="h-4 w-4" />,
+        run: () => {
+          setOpen(false);
+          router.push("/work/seatrace");
+        },
+      },
+    ];
 
     const socials = siteConfig.socials.flatMap((social) =>
       social.href
@@ -115,17 +136,18 @@ export function CommandPalette() {
         : [],
     );
 
-    const contact = siteConfig.email
+    const composeUrl = emailComposeUrl;
+    const contact = composeUrl
       ? [
           {
             id: "contact-email",
             label: "Email Mohammed Amaan",
             group: "Contact",
-            hint: siteConfig.email,
+            hint: siteConfig.email ?? "",
             icon: <Mail aria-hidden className="h-4 w-4" />,
             run: () => {
               setOpen(false);
-              window.location.href = `mailto:${siteConfig.email}`;
+              window.open(composeUrl, "_blank", "noopener,noreferrer");
             },
           },
         ]
@@ -147,8 +169,8 @@ export function CommandPalette() {
       },
     ];
 
-    return [...navigation, ...contact, ...socials, ...utility];
-  }, []);
+    return [...navigation, ...caseStudies, ...contact, ...socials, ...utility];
+  }, [router]);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();

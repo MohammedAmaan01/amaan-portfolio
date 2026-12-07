@@ -1,4 +1,9 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
@@ -8,6 +13,7 @@ const statusDot: Record<string, string> = {
   Prototype: "bg-purple",
   "Academic prototype": "bg-[#8fb8ff]",
   "Final-year concept build": "bg-[#6b7bff]",
+  "Hackathon prototype · live demo": "bg-[#7fd1ff]",
 };
 
 export function ProjectCard({
@@ -23,20 +29,18 @@ export function ProjectCard({
   featured?: boolean;
   reverse?: boolean;
 }) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-haspopup="dialog"
-      aria-label={`Open case study: ${project.title}`}
-      className={cn(
-        "group relative w-full overflow-hidden rounded-3xl border border-line bg-card/40 text-left transition-all duration-500 hover:border-line-strong hover:bg-card/70",
-        featured && "md:col-span-2",
-      )}
-    >
+  const [coverFailed, setCoverFailed] = useState(false);
+
+  const className = cn(
+    "group relative block w-full overflow-hidden rounded-3xl border border-line bg-card/40 text-left transition-all duration-500 hover:border-line-strong hover:bg-card/70",
+    featured && "md:col-span-2",
+  );
+
+  const body = (
+    <>
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
       />
 
       <div className={cn("grid h-full", featured && "md:grid-cols-2")}>
@@ -47,11 +51,34 @@ export function ProjectCard({
             reverse && "md:order-2",
           )}
         >
-          <ProjectArtwork
-            project={project}
-            index={index}
-            className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-          />
+          {project.cover && !coverFailed ? (
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              fill
+              sizes={
+                featured
+                  ? "(min-width: 1024px) 52vw, 100vw"
+                  : "(min-width: 1024px) 40vw, 100vw"
+              }
+              priority={featured}
+              onError={() => setCoverFailed(true)}
+              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+            />
+          ) : (
+            <ProjectArtwork
+              project={project}
+              index={index}
+              className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+            />
+          )}
+
+          {project.cover && !coverFailed ? (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,9,13,0.55),transparent_55%)]"
+            />
+          ) : null}
         </div>
 
         <div
@@ -107,7 +134,7 @@ export function ProjectCard({
 
           <div className="mt-7 flex items-center justify-between border-t border-line pt-4">
             <span className="inline-flex items-center gap-2 text-[13px] text-fg/75 transition-colors group-hover:text-fg">
-              View case study
+              {project.href ? "Read the case study" : "View case study"}
               <ArrowUpRight
                 aria-hidden
                 className="h-3.5 w-3.5 opacity-50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
@@ -119,6 +146,30 @@ export function ProjectCard({
           </div>
         </div>
       </div>
+    </>
+  );
+
+  if (project.href) {
+    return (
+      <Link
+        href={project.href}
+        aria-label={`Read the ${project.title} case study`}
+        className={className}
+      >
+        {body}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      aria-label={`Open case study: ${project.title}`}
+      className={className}
+    >
+      {body}
     </button>
   );
 }

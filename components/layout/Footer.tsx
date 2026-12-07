@@ -1,15 +1,22 @@
+"use client";
+
 import { ArrowUp } from "lucide-react";
-import { navLinks, siteConfig } from "@/data/site";
+import { usePathname } from "next/navigation";
+import { emailComposeUrl, navLinks, siteConfig } from "@/data/site";
 import { SocialLink } from "@/components/ui/SocialLink";
 
 export function Footer() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const prefix = onHome ? "" : "/";
+
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink">
+    <footer className="relative z-10 overflow-hidden border-t border-line bg-ink">
       <div className="container-page">
         <div className="grid gap-10 py-14 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <a
-              href="#home"
+              href={onHome ? "#home" : "/"}
               className="inline-flex items-center font-display text-sm font-semibold tracking-[0.16em] text-fg"
             >
               {siteConfig.wordmark}
@@ -30,7 +37,7 @@ export function Footer() {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={`${prefix}${link.href}`}
                   className="w-fit text-sm text-muted transition-colors hover:text-fg"
                 >
                   {link.label}
@@ -46,10 +53,12 @@ export function Footer() {
                 <SocialLink key={social.label} social={social} />
               ))}
             </div>
-            {siteConfig.email ? (
+            {emailComposeUrl ? (
               <div className="mt-6">
                 <a
-                  href={`mailto:${siteConfig.email}`}
+                  href={emailComposeUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
                   className="inline-flex items-center gap-2 font-mono text-[11px] text-muted transition-colors hover:text-fg"
                 >
                   {siteConfig.email}
@@ -70,7 +79,7 @@ export function Footer() {
             Built with Next.js, TypeScript & intent
           </p>
           <a
-            href="#home"
+            href={`${prefix}#home`}
             className="group inline-flex items-center gap-1.5 transition-colors hover:text-fg"
           >
             Back to top

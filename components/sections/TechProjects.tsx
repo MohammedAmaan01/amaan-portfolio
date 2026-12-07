@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { projects } from "@/data/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { CurrentlyBuildingCard } from "@/components/ui/CurrentlyBuildingCard";
 import { ProjectModal } from "@/components/sections/ProjectModal";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -34,8 +35,8 @@ export function TechProjects() {
         <Reveal>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted/80">
-              {String(projects.length).padStart(2, "0")} selected projects · 2024
-              — 2026
+              {String(projects.length).padStart(2, "0")} case studies · 2024 —
+              2026
             </p>
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted/80">
               Click any card for the case study
@@ -62,9 +63,16 @@ export function TechProjects() {
         </div>
 
         <Reveal>
-          <p className="mt-6 max-w-xl text-xs leading-relaxed text-muted/80">
-            Covers are abstract placeholders, not product screenshots. Links,
-            imagery and measured results are added only when they exist.
+          <div className="mt-5">
+            <CurrentlyBuildingCard />
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted/80">
+            SeaTrace uses real product screenshots from an example run. The
+            other covers are abstract placeholders, not product screenshots.
+            Links, imagery and measured results are added only when they exist.
           </p>
         </Reveal>
       </div>

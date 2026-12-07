@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-export function useActiveSection(ids: string[]) {
+export function useActiveSection(ids: string[], enabled = true) {
   const [active, setActive] = useState(ids[0] ?? "");
   const key = ids.join("|");
 
   useEffect(() => {
+    if (!enabled) return;
+
     const sections = key
       .split("|")
       .map((id) => document.getElementById(id))
@@ -32,7 +34,7 @@ export function useActiveSection(ids: string[]) {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [key]);
+  }, [key, enabled]);
 
-  return active;
+  return enabled ? active : "";
 }

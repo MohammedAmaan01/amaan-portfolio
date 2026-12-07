@@ -20,6 +20,23 @@ export type Project = {
   };
   accent: ProjectAccent;
   featured?: boolean;
+  /** When set, the card links to a full case-study page instead of the modal. */
+  href?: string;
+  /** Optional real screenshot shown on the card; falls back to generated artwork. */
+  cover?: { src: string; alt: string };
+};
+
+/**
+ * The one project that is actively being built rather than shipped.
+ * Deliberately not part of `projects`: it has no case study and no public link.
+ */
+export const currentlyBuilding = {
+  title: "AI Growth OS",
+  category: "AI product",
+  status: "In development",
+  tagline:
+    "An AI-powered business intelligence and growth platform for teams that need answers, not more dashboards.",
+  tech: ["Next.js", "TypeScript", "Supabase", "AI agents"],
 };
 
 /**
@@ -28,35 +45,53 @@ export type Project = {
  */
 export const projects: Project[] = [
   {
-    slug: "ai-growth-os",
-    title: "AI Growth OS",
-    category: "AI product",
+    slug: "seatrace",
+    title: "SeaTrace",
+    category: "Applied AI · Earth observation",
     year: "2026",
-    status: "In development",
+    status: "Hackathon prototype · live demo",
     tagline:
-      "An AI-powered business intelligence and growth platform for teams that need answers, not more dashboards.",
+      "AI-powered maritime oil-spill detection, drift analysis and vessel attribution using Sentinel-1 SAR imagery and AIS data.",
     problem:
-      "Small teams sit on useful business data but rarely have the analyst capacity to turn it into decisions. Growth work ends up spread across spreadsheets, disconnected tools and guesswork.",
+      "Oil discharged at sea is hard to find and harder to attribute. Satellite radar can reveal a slick, but a dark shape on a SAR scene is a lead, not proof of who caused it.",
     solution:
-      "A single workspace that brings business data together and pairs it with an AI-agent architecture, built on Next.js and Supabase, to turn raw information into growth direction.",
+      "SeaTrace turns Sentinel-1 imagery and AIS vessel traffic into an investigation workflow: detect candidate slicks, verify them with a model, model where the oil drifted from, and rank the vessels that were plausibly nearby.",
     contribution:
-      "Product direction, system design and full-stack implementation.",
-    tech: ["Next.js", "TypeScript", "Supabase", "AI agents"],
+      "I built the SAR detection stage and the AI verification layer — the ResNet-18 classifier and Grad-CAM overlays that decide which candidates are worth investigating.",
+    tech: [
+      "Python",
+      "PyTorch",
+      "ResNet-18",
+      "Grad-CAM",
+      "FastAPI",
+      "Leaflet",
+      "Rasterio",
+      "GFW AIS",
+    ],
     implemented: [
-      "Next.js and TypeScript application foundation",
-      "Supabase-backed data layer",
-      "AI-agent architecture",
+      "Sentinel-1 SAR detection stage that surfaces spill candidates",
+      "ResNet-18 classifier that verifies each candidate",
+      "Grad-CAM overlays so a reviewer can see what the model responded to",
+      "Verified candidates handed to the drift, AIS and dashboard stages",
     ],
     planned: [
-      "Growth recommendation workflows",
-      "Multi-source business data connectors",
-      "Reporting workspace for teams",
+      "Validate the drift model against measured trajectories",
+      "Calibrate attribution confidence with reviewers",
+      "Evaluate beyond a single example run",
     ],
     mediaNote:
-      "No public demo or metrics yet. Feature detail deliberately stays high-level until the build is documented.",
-    links: { github: null, demo: null },
-    accent: "blue",
+      "Real product screenshots from one example run are included in the case study. The run demonstrates the workflow; it is not a model-performance benchmark.",
+    links: {
+      github: "https://github.com/Manik-Manohar/SeaTrace",
+      demo: "https://seatrace.onrender.com",
+    },
+    accent: "ice",
     featured: true,
+    href: "/work/seatrace",
+    cover: {
+      src: "/seatrace/dashboard-overview.png",
+      alt: "SeaTrace investigation dashboard showing detected spill candidates on a map",
+    },
   },
   {
     slug: "sign-language-detection",
@@ -82,8 +117,13 @@ export const projects: Project[] = [
       "Expanded vocabulary and continuous signing support",
       "Two-way translation interface",
     ],
-    mediaNote: "Screenshots and a demo clip have not been supplied yet.",
-    links: { github: null, demo: null },
+    mediaNote:
+      "Screenshots and a demo clip have not been supplied yet. The live demo is linked above.",
+    links: {
+      github:
+        "https://github.com/MohammedAmaan01/Real-Time-Sign-Language-Detection-model/blob/main/README.md",
+      demo: "https://accessi-speak-5e32885d.base44.app",
+    },
     accent: "purple",
   },
   {
@@ -139,7 +179,10 @@ export const projects: Project[] = [
       "Thermal modelling and telemetry",
     ],
     mediaNote: "Hardware photos and wiring diagrams are still to be added.",
-    links: { github: null, demo: null },
+    links: {
+      github: "https://github.com/MohammedAmaan01/EV---BMS/blob/main/README.md",
+      demo: null,
+    },
     accent: "ice",
   },
   {
@@ -167,7 +210,7 @@ export const projects: Project[] = [
       "Batch generation",
     ],
     mediaNote: "Example generations are not included yet.",
-    links: { github: null, demo: null },
+    links: { github: "https://github.com/MohammedAmaan01/Stable-Diffusion-app", demo: null },
     accent: "purple",
   },
   {
