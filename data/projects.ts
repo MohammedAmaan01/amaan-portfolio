@@ -24,6 +24,8 @@ export type Project = {
   href?: string;
   /** Optional real screenshot shown on the card; falls back to generated artwork. */
   cover?: { src: string; alt: string };
+  /** Optional muted product clip that replaces the still cover on the card. */
+  preview?: { src: string; poster: string; alt: string };
 };
 
 /**
@@ -92,6 +94,11 @@ export const projects: Project[] = [
       src: "/seatrace/dashboard-overview.png",
       alt: "SeaTrace investigation dashboard showing detected spill candidates on a map",
     },
+    preview: {
+      src: "/seatrace/preview.mp4",
+      poster: "/seatrace/dashboard-overview.png",
+      alt: "Screen recording of the SeaTrace investigation dashboard",
+    },
   },
   {
     slug: "sign-language-detection",
@@ -125,6 +132,10 @@ export const projects: Project[] = [
       demo: "https://accessi-speak-5e32885d.base44.app",
     },
     accent: "purple",
+    cover: {
+      src: "/images/projects/sign-language.png",
+      alt: "Real-Time Sign Language Detection project screenshot",
+    },
   },
   {
     slug: "machine-health-monitoring",
@@ -153,6 +164,10 @@ export const projects: Project[] = [
     mediaNote: "No screenshots, diagrams or demo footage supplied yet.",
     links: { github: null, demo: null },
     accent: "indigo",
+    cover: {
+      src: "/images/projects/machine-health.png",
+      alt: "Tinkercad breadboard layout for the machine health monitoring prototype",
+    },
   },
   {
     slug: "batteryiq",
@@ -184,6 +199,10 @@ export const projects: Project[] = [
       demo: null,
     },
     accent: "ice",
+    cover: {
+      src: "/images/projects/batteryiq.png",
+      alt: "BatteryIQ battery-management project screenshot",
+    },
   },
   {
     slug: "generative-image-generator",
@@ -212,6 +231,10 @@ export const projects: Project[] = [
     mediaNote: "Example generations are not included yet.",
     links: { github: "https://github.com/MohammedAmaan01/Stable-Diffusion-app", demo: null },
     accent: "purple",
+    cover: {
+      src: "/images/projects/genai-image.png",
+      alt: "Generative AI image generator interface screenshot",
+    },
   },
   {
     slug: "solar-seed-germination-robot",
@@ -240,5 +263,9 @@ export const projects: Project[] = [
     mediaNote: "CAD renders and build photos are yet to be added.",
     links: { github: null, demo: null },
     accent: "indigo",
+    cover: {
+      src: "/images/projects/seed-germination.png",
+      alt: "Solar-powered seed germination robot project screenshot",
+    },
   },
 ];

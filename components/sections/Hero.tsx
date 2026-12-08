@@ -6,7 +6,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowRight, Download, MapPin } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/Button";
@@ -167,9 +167,9 @@ export function Hero() {
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 />
               </Button>
-              <Button href="#contact" variant="secondary">
-                Let&apos;s connect
-                <ArrowUpRight aria-hidden className="h-4 w-4 opacity-70" />
+              <Button href="/resume.pdf" external variant="secondary">
+                <Download aria-hidden className="h-4 w-4 opacity-70" />
+                Résumé
               </Button>
             </motion.div>
 

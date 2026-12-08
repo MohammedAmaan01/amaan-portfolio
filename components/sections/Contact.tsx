@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
 import { useState } from "react";
 import { emailComposeUrl, siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/Button";
@@ -121,6 +121,11 @@ export function Contact() {
                             : "Copy"}
                       </button>
                     ) : null}
+
+                    <Button href="/resume.pdf" external variant="secondary">
+                      <Download aria-hidden className="h-4 w-4 opacity-70" />
+                      Résumé
+                    </Button>
 
                     <span role="status" className="sr-only">
                       {copyState === "copied"

@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import { ProjectArtwork } from "@/components/ui/ProjectArtwork";
 
 const statusDot: Record<string, string> = {
@@ -51,7 +52,14 @@ export function ProjectCard({
             reverse && "md:order-2",
           )}
         >
-          {project.cover && !coverFailed ? (
+          {project.preview ? (
+            <LazyVideo
+              src={project.preview.src}
+              poster={project.preview.poster}
+              label={project.preview.alt}
+              className="transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+            />
+          ) : project.cover && !coverFailed ? (
             <Image
               src={project.cover.src}
               alt={project.cover.alt}
@@ -73,7 +81,7 @@ export function ProjectCard({
             />
           )}
 
-          {project.cover && !coverFailed ? (
+          {(project.preview || (project.cover && !coverFailed)) ? (
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,9,13,0.55),transparent_55%)]"

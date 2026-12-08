@@ -10,10 +10,12 @@ export function BrowserFrame({
   url,
   children,
   className,
+  mediaClassName,
 }: {
   url: string;
   children: ReactNode;
   className?: string;
+  mediaClassName?: string;
 }) {
   return (
     <div className={cn("relative", className)}>
@@ -39,7 +41,12 @@ export function BrowserFrame({
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
+        <div
+          className={cn(
+            "relative aspect-[4/3] w-full sm:aspect-[16/10]",
+            mediaClassName,
+          )}
+        >
           {children}
         </div>
       </div>

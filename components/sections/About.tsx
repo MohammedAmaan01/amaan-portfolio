@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import Image from "next/image";
 
 const lenses = [
   {
@@ -53,54 +54,14 @@ export function About() {
               <Reveal>
                 <figure className="relative">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface">
-                    <div
-                      aria-hidden
-                      className="absolute inset-0 bg-[radial-gradient(circle_at_28%_18%,rgba(71,123,255,0.3),transparent_55%),radial-gradient(circle_at_78%_82%,rgba(150,92,255,0.26),transparent_52%)]"
+                    <Image
+                      src="/images/portrait.jpeg"
+                      alt="Portrait of Mohammed Amaan"
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="object-cover object-center"
                     />
-                    <div
-                      aria-hidden
-                      className="dot-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_50%_45%,black,transparent_72%)]"
-                    />
-                    <div
-                      aria-hidden
-                      className="absolute inset-5 rounded-2xl border border-white/[0.07]"
-                    />
-
-                    <span
-                      aria-hidden
-                      className="absolute left-6 top-6 h-3 w-3 border-l border-t border-white/20"
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute right-6 top-6 h-3 w-3 border-r border-t border-white/20"
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute bottom-6 left-6 h-3 w-3 border-b border-l border-white/20"
-                    />
-
-                    <span className="absolute right-6 top-6 rounded-full border border-white/10 bg-ink/50 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-muted/80 backdrop-blur-md">
-                      HITAM / Mech
-                    </span>
-
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-gradient font-display text-[9rem] font-semibold leading-none tracking-[-0.08em] opacity-90 sm:text-[11rem] lg:text-[9rem] xl:text-[11rem]">
-                        MA
-                      </span>
-                    </div>
-
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-5 pt-16 sm:p-6">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-fg/70">
-                        Portrait — placeholder
-                      </p>
-                      <p className="mt-1 font-mono text-[9px] tracking-[0.06em] text-muted/80">
-                        Add /public/images/portrait.jpg
-                      </p>
-                    </div>
                   </div>
-                  <figcaption className="sr-only">
-                    Placeholder for a portrait of Mohammed Amaan.
-                  </figcaption>
                 </figure>
               </Reveal>
 
@@ -189,6 +150,24 @@ export function About() {
             </Reveal>
           </div>
         </div>
+
+        <Reveal>
+          <figure className="mt-16 md:mt-20">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-surface sm:aspect-[16/9]">
+              <Image
+                src="/images/moments/stage.jpeg"
+                alt="Mohammed Amaan speaking on stage"
+                fill
+                loading="lazy"
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                className="object-cover object-center"
+              />
+            </div>
+            <figcaption className="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted/80">
+              On stage
+            </figcaption>
+          </figure>
+        </Reveal>
 
         <Reveal>
           <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-20 md:grid-cols-3">

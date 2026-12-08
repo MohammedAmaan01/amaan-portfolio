@@ -129,6 +129,11 @@ export const seatrace = {
     src: "/seatrace/dashboard-overview.png",
     alt: "SeaTrace investigation dashboard showing detected spill candidates, drift and AIS vessel tracks on a map",
   },
+  preview: {
+    src: "/seatrace/preview.mp4",
+    poster: "/seatrace/dashboard-overview.png",
+    alt: "Screen recording of the SeaTrace investigation dashboard",
+  },
   built: [
     {
       title: "SAR detection stage",

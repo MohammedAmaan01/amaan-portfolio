@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ClipboardCheck, Waves } from "lucide-react";
 import { seatrace } from "@/data/seatrace";
 import { BrowserFrame } from "@/components/seatrace/BrowserFrame";
-import { Screenshot } from "@/components/seatrace/Screenshot";
 import { PipelineDiagram } from "@/components/seatrace/PipelineDiagram";
 import { Gallery } from "@/components/seatrace/Gallery";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -160,12 +160,12 @@ export default function SeaTraceCaseStudy() {
           </div>
 
           <Reveal delay={0.1} className="mt-12 lg:mt-16">
-            <BrowserFrame url="seatrace.onrender.com">
-              <Screenshot
-                src={seatrace.heroShot.src}
-                alt={seatrace.heroShot.alt}
-                priority
-                sizes="(min-width: 1280px) 1200px, 94vw"
+            <BrowserFrame url="seatrace.onrender.com" mediaClassName="aspect-[16/9]">
+              <LazyVideo
+                src={seatrace.preview.src}
+                poster={seatrace.preview.poster}
+                label={seatrace.preview.alt}
+                fit="contain"
               />
             </BrowserFrame>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
