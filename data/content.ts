@@ -30,42 +30,45 @@ export const contentThemes: ContentTheme[] = [
   },
 ];
 
-export type VideoSlot = {
+export type Video = {
   id: string;
-  index: string;
-  category: string;
-  youtubeId: string | null;
-  title: string | null;
-  description: string | null;
+  theme: string;
+  title: string;
+  description: string;
+  href: string;
+  /** Path to the card thumbnail; a designed fallback is shown if it fails. */
+  thumbnail: string | null;
 };
 
 /**
- * Add real videos here. Nothing is displayed unless it was provided.
- * `youtubeId` powers the embed; `title` and `description` are shown on the card.
+ * Published clips. Every card links out to the original post rather than
+ * embedding a player, so the section stays light.
  */
-export const videoSlots: VideoSlot[] = [
+export const videos: Video[] = [
   {
-    id: "slot-01",
-    index: "01",
-    category: "Entrepreneurship",
-    youtubeId: null,
-    title: null,
-    description: null,
+    id: "believe-and-it-will-be",
+    theme: "Entrepreneurship",
+    title: "Believe and It Will Be!",
+    description:
+      "When we believe in ourselves, we start seeing the opportunities already coming our way.",
+    href: "https://www.instagram.com/reel/De41IgyzrDZ/",
+    thumbnail: "/images/videos/entrepreneurship.png",
   },
   {
-    id: "slot-02",
-    index: "02",
-    category: "Public speaking",
-    youtubeId: null,
-    title: null,
-    description: null,
+    id: "3-simple-habits",
+    theme: "Communication",
+    title: "3 Simple Habits to Become a Better Communicator",
+    description: "Three small habits that make you easier to understand.",
+    href: "https://www.instagram.com/reel/DbJOlqxzPbg/",
+    thumbnail: "/images/videos/communication.png",
   },
   {
-    id: "slot-03",
-    index: "03",
-    category: "Communication",
-    youtubeId: null,
-    title: null,
-    description: null,
+    id: "improve-communication-skills",
+    theme: "Learning in public",
+    title: "I Was Exploring How to Improve Communication Skills",
+    description:
+      "What I found while working on my own communication, shared as I went.",
+    href: "https://www.instagram.com/reel/DV2a8zck_nr/",
+    thumbnail: "/images/videos/learning.png",
   },
 ];

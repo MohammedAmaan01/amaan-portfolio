@@ -1,242 +1,85 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { Plus, Play, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { contentThemes, videoSlots, type VideoSlot } from "@/data/content";
+import { ArrowUpRight, Play } from "lucide-react";
+import { useState } from "react";
+import { contentThemes, videos, type Video } from "@/data/content";
 import { siteConfig } from "@/data/site";
-import { useDialog } from "@/lib/useDialog";
-import { useHydrated } from "@/lib/useHydrated";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialLink } from "@/components/ui/SocialLink";
-import { cn } from "@/lib/utils";
 
-const slotGradients = [
-  "linear-gradient(135deg, #10204a 0%, #0d1122 58%, #08090d 100%)",
-  "linear-gradient(135deg, #221140 0%, #100c1c 58%, #08090d 100%)",
-  "linear-gradient(135deg, #0d1a33 0%, #0a0d18 58%, #08090d 100%)",
+const cardGradients = [
+  "linear-gradient(150deg, #10204a 0%, #0d1122 58%, #08090d 100%)",
+  "linear-gradient(150deg, #221140 0%, #100c1c 58%, #08090d 100%)",
+  "linear-gradient(150deg, #0d1a33 0%, #0a0d18 58%, #08090d 100%)",
 ];
 
-function SlotCover({
-  slot,
-  index,
-  compact = false,
-}: {
-  slot: VideoSlot;
-  index: number;
-  compact?: boolean;
-}) {
-  return (
-    <div className="absolute inset-0">
-      <div
-        className="absolute inset-0"
-        style={{
-          background: slotGradients[index % slotGradients.length],
-        }}
-      />
-      <div className="dot-grid absolute inset-0 opacity-25 [mask-image:radial-gradient(ellipse_at_60%_40%,black,transparent_75%)]" />
-      <svg
-        aria-hidden
-        viewBox="0 0 400 225"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
-      >
-        <circle
-          cx="322"
-          cy="52"
-          r="94"
-          fill="none"
-          stroke="rgba(255,255,255,0.08)"
-          strokeWidth="1"
-        />
-        <circle
-          cx="322"
-          cy="52"
-          r="58"
-          fill="none"
-          stroke="rgba(255,255,255,0.06)"
-          strokeWidth="1"
-        />
-        <path
-          d="M-10 186 C 78 142, 150 204, 236 164 S 356 118, 420 150"
-          fill="none"
-          stroke="rgba(150,92,255,0.3)"
-          strokeWidth="1"
-        />
-      </svg>
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,9,13,0.85),transparent_55%)]" />
-
-      <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-ink/45 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-white/60 backdrop-blur-md sm:left-5 sm:top-5">
-        {slot.category}
-      </span>
-      <span className="absolute right-4 top-4 font-mono text-[9px] uppercase tracking-[0.18em] text-white/25 sm:right-5 sm:top-5">
-        Slot / {String(index + 1).padStart(2, "0")}
-      </span>
-
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-dashed border-white/25 text-white/40">
-          <Plus aria-hidden className="h-4 w-4" />
-        </span>
-        <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-white/35">
-          Awaiting upload
-        </span>
-      </div>
-
-      {!compact ? (
-        <span className="absolute bottom-4 left-4 font-mono text-[8px] uppercase tracking-[0.18em] text-white/30 sm:bottom-5 sm:left-5">
-          {siteConfig.wordmark} / Video 0{index + 1}
-        </span>
-      ) : null}
-    </div>
-  );
-}
-
-function VideoCard({
-  slot,
-  index,
-  compact = false,
-  onPlay,
-}: {
-  slot: VideoSlot;
-  index: number;
-  compact?: boolean;
-  onPlay: (slot: VideoSlot) => void;
-}) {
-  const hasVideo = Boolean(slot.youtubeId);
-  const title = slot.title ?? `${slot.category} — upload pending`;
-  const description =
-    slot.description ??
-    "Real titles, thumbnails and links will appear here only once the video is published.";
+function VideoCard({ video, index }: { video: Video; index: number }) {
+  const [thumbnailFailed, setThumbnailFailed] = useState(false);
+  const showThumbnail = Boolean(video.thumbnail) && !thumbnailFailed;
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-line bg-card/35 transition-colors duration-500 hover:border-line-strong">
-      <div className="relative aspect-video overflow-hidden">
-        {slot.youtubeId ? (
+    <a
+      href={video.href}
+      target="_blank"
+      rel="noopener"
+      className="group flex gap-4 rounded-2xl border border-line bg-card/35 p-3 transition-all duration-500 hover:border-line-strong hover:bg-card/60 sm:gap-5 sm:p-4"
+    >
+      <div className="relative aspect-[9/16] w-[6.5rem] shrink-0 overflow-hidden rounded-xl bg-surface sm:w-36">
+        {showThumbnail ? (
           <Image
-            src={`https://i.ytimg.com/vi/${slot.youtubeId}/hqdefault.jpg`}
+            src={video.thumbnail as string}
             alt=""
             fill
-            sizes="(min-width: 1024px) 640px, 100vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            loading="lazy"
+            sizes="(min-width: 640px) 144px, 104px"
+            onError={() => setThumbnailFailed(true)}
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         ) : (
-          <SlotCover slot={slot} index={index} compact={compact} />
+          <div
+            aria-hidden
+            className="absolute inset-0"
+            style={{ background: cardGradients[index % cardGradients.length] }}
+          >
+            <div className="dot-grid absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_50%_35%,black,transparent_78%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_18%,rgba(150,92,255,0.35),transparent_58%)]" />
+          </div>
         )}
 
-        {hasVideo ? (
-          <button
-            type="button"
-            onClick={() => onPlay(slot)}
-            aria-label={`Play video: ${title}`}
-            className="absolute inset-0 flex items-center justify-center bg-ink/25 transition-colors hover:bg-ink/15"
-          >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-ink/60 text-fg backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
-              <Play aria-hidden className="ml-0.5 h-4 w-4 fill-current" />
-            </span>
-          </button>
-        ) : null}
-      </div>
-
-      <div className={cn("p-5", compact ? "sm:p-5" : "sm:p-6")}>
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="font-display text-base font-medium leading-snug tracking-[-0.02em] text-fg/90 sm:text-lg">
-            {title}
-          </h3>
-          <span className="mt-1 shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/80">
-            0{index + 1}
-          </span>
-        </div>
-        {!compact ? (
-          <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted/80">
-            {description}
-          </p>
-        ) : null}
-        {!hasVideo ? (
-          <p className="mt-3 font-mono text-[8px] uppercase tracking-[0.16em] text-muted/80">
-            Placeholder — add a YouTube link
-          </p>
-        ) : null}
-      </div>
-    </article>
-  );
-}
-
-function VideoModal({
-  slot,
-  onClose,
-}: {
-  slot: VideoSlot | null;
-  onClose: () => void;
-}) {
-  const mounted = useHydrated();
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useDialog(Boolean(slot), onClose);
-
-  useEffect(() => {
-    if (slot) closeRef.current?.focus();
-  }, [slot]);
-
-  if (!mounted || !slot || !slot.youtubeId) return null;
-
-  return createPortal(
-    <AnimatePresence>
-      <motion.div
-        className="fixed inset-0 z-[105] flex items-center justify-center p-4 sm:p-8"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-      >
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label="Close video"
-          onClick={onClose}
-          className="absolute inset-0 h-full w-full cursor-default bg-ink/85 backdrop-blur-md"
-        />
-        <motion.div
-          data-dialog="true"
-          role="dialog"
-          aria-modal="true"
-          aria-label={slot.title ?? "Video"}
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-line-strong bg-ink shadow-2xl"
+        <span
+          aria-hidden
+          className="absolute inset-0 flex items-center justify-center"
         >
-          <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
-            <p className="truncate text-sm text-fg/85">{slot.title}</p>
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close video"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-fg"
-            >
-              <X aria-hidden className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="aspect-video w-full bg-black">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${slot.youtubeId}?autoplay=1&rel=0`}
-              title={slot.title ?? "YouTube video"}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="h-full w-full"
-            />
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>,
-    document.body,
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ink/55 text-fg shadow-[0_8px_30px_-10px_rgba(0,0,0,0.9)] backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
+            <Play aria-hidden className="ml-0.5 h-3.5 w-3.5 fill-current" />
+          </span>
+        </span>
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col justify-center py-1 pr-1">
+        <div className="flex items-start justify-between gap-3">
+          <p className="eyebrow text-blue">{video.theme}</p>
+          <ArrowUpRight
+            aria-hidden
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted/60 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
+          />
+        </div>
+
+        <h3 className="mt-2 font-display text-[1.02rem] font-medium leading-snug tracking-[-0.02em] text-fg/90 sm:text-[1.15rem]">
+          {video.title}
+        </h3>
+
+        <p className="mt-2 text-[12.5px] leading-relaxed text-muted/85 sm:text-[13px]">
+          {video.description}
+        </p>
+      </div>
+    </a>
   );
 }
 
 export function ContentCreator() {
-  const [activeVideo, setActiveVideo] = useState<VideoSlot | null>(null);
   const instagram = siteConfig.socials.find(
     (social) => social.label === "Instagram",
   );
@@ -259,34 +102,15 @@ export function ContentCreator() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="eyebrow">Latest videos</p>
-                <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-muted/80">
-                  Slots wired · uploads pending
-                </span>
-              </div>
+              <p className="eyebrow mb-4">Latest videos</p>
             </Reveal>
 
             <div className="grid gap-4">
-              <Reveal>
-                <VideoCard
-                  slot={videoSlots[0]}
-                  index={0}
-                  onPlay={setActiveVideo}
-                />
-              </Reveal>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {videoSlots.slice(1).map((slot, index) => (
-                  <Reveal key={slot.id} delay={0.05 + index * 0.05}>
-                    <VideoCard
-                      slot={slot}
-                      index={index + 1}
-                      compact
-                      onPlay={setActiveVideo}
-                    />
-                  </Reveal>
-                ))}
-              </div>
+              {videos.map((video, index) => (
+                <Reveal key={video.id} delay={Math.min(index * 0.05, 0.12)}>
+                  <VideoCard video={video} index={index} />
+                </Reveal>
+              ))}
             </div>
           </div>
 
@@ -341,8 +165,6 @@ export function ContentCreator() {
           </div>
         </div>
       </div>
-
-      <VideoModal slot={activeVideo} onClose={() => setActiveVideo(null)} />
     </section>
   );
 }
