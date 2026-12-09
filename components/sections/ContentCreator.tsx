@@ -24,16 +24,16 @@ function VideoCard({ video, index }: { video: Video; index: number }) {
       href={video.href}
       target="_blank"
       rel="noopener"
-      className="group flex gap-4 rounded-2xl border border-line bg-card/35 p-3 transition-all duration-500 hover:border-line-strong hover:bg-card/60 sm:gap-5 sm:p-4"
+      className="group flex h-full flex-col rounded-2xl border border-line bg-card/35 p-3 transition-all duration-500 hover:border-line-strong hover:bg-card/60 sm:p-3.5"
     >
-      <div className="relative aspect-[9/16] w-[6.5rem] shrink-0 overflow-hidden rounded-xl bg-surface sm:w-36">
+      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-surface">
         {showThumbnail ? (
           <Image
             src={video.thumbnail as string}
             alt=""
             fill
             loading="lazy"
-            sizes="(min-width: 640px) 144px, 104px"
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 88vw"
             onError={() => setThumbnailFailed(true)}
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
@@ -58,7 +58,7 @@ function VideoCard({ video, index }: { video: Video; index: number }) {
         </span>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col justify-center py-1 pr-1">
+      <div className="flex min-w-0 flex-1 flex-col px-1 pb-1 pt-4">
         <div className="flex items-start justify-between gap-3">
           <p className="eyebrow text-blue">{video.theme}</p>
           <ArrowUpRight
@@ -67,7 +67,7 @@ function VideoCard({ video, index }: { video: Video; index: number }) {
           />
         </div>
 
-        <h3 className="mt-2 font-display text-[1.02rem] font-medium leading-snug tracking-[-0.02em] text-fg/90 sm:text-[1.15rem]">
+        <h3 className="mt-2.5 font-display text-[1.02rem] font-medium leading-snug tracking-[-0.02em] text-fg/90 sm:text-[1.1rem]">
           {video.title}
         </h3>
 
@@ -99,69 +99,75 @@ export function ContentCreator() {
           description="Entrepreneurship, stage presence and the craft of being understood — shared in public, not saved for later."
         />
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <p className="eyebrow mb-4">Latest videos</p>
-            </Reveal>
+        <div>
+          <Reveal>
+            <p className="eyebrow">Latest videos</p>
+          </Reveal>
 
-            <div className="grid gap-4">
-              {videos.map((video, index) => (
-                <Reveal key={video.id} delay={Math.min(index * 0.05, 0.12)}>
-                  <VideoCard video={video} index={index} />
-                </Reveal>
-              ))}
-            </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+            {videos.map((video, index) => (
+              <Reveal
+                key={video.id}
+                delay={Math.min(index * 0.05, 0.12)}
+                className="h-full"
+              >
+                <VideoCard video={video} index={index} />
+              </Reveal>
+            ))}
           </div>
 
-          <div className="lg:col-span-5">
-            <Reveal>
-              <p className="eyebrow">What I talk about</p>
-            </Reveal>
+          <div className="mt-12 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <p className="eyebrow">What I talk about</p>
+              </Reveal>
 
-            <div className="mt-4 border-t border-line">
-              {contentThemes.map((theme, index) => (
-                <Reveal key={theme.title} delay={Math.min(index * 0.03, 0.12)}>
-                  <div className="group border-b border-line py-4">
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-[9px] text-muted/80">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <div className="flex-1">
-                        <h3 className="text-sm font-medium text-fg/85 transition-colors group-hover:text-fg">
-                          {theme.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-muted/80">
-                          {theme.description}
-                        </p>
+              <div className="mt-4 border-t border-line">
+                {contentThemes.map((theme, index) => (
+                  <Reveal key={theme.title} delay={Math.min(index * 0.03, 0.12)}>
+                    <div className="group border-b border-line py-4">
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-mono text-[9px] text-muted/80">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div className="flex-1">
+                          <h3 className="text-sm font-medium text-fg/85 transition-colors group-hover:text-fg">
+                            {theme.title}
+                          </h3>
+                          <p className="mt-1 text-xs leading-relaxed text-muted/80">
+                            {theme.description}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </Reveal>
-              ))}
+                  </Reveal>
+                ))}
+              </div>
             </div>
 
-            <Reveal delay={0.08}>
-              <div className="relative mt-6 overflow-hidden rounded-2xl border border-line bg-card/35 p-5">
-                <div
-                  aria-hidden
-                  className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-purple/15 blur-2xl"
-                />
-                <p className="eyebrow">Follow along</p>
-                <p className="mt-3 font-display text-xl leading-snug tracking-[-0.03em] text-fg/90">
-                  Short-form clips, stage notes and work in progress.
-                </p>
-                <div className="mt-4">
-                  {instagram ? (
-                    <SocialLink social={instagram} />
-                  ) : (
-                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted/80">
-                      Instagram link not added
-                    </span>
-                  )}
+            <div className="lg:col-span-5">
+              <Reveal delay={0.08}>
+                <div className="relative overflow-hidden rounded-2xl border border-line bg-card/35 p-5">
+                  <div
+                    aria-hidden
+                    className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-purple/15 blur-2xl"
+                  />
+                  <p className="eyebrow">Follow along</p>
+                  <p className="mt-3 font-display text-xl leading-snug tracking-[-0.03em] text-fg/90">
+                    Short-form clips, stage notes and work in progress.
+                  </p>
+                  <div className="mt-4">
+                    {instagram ? (
+                      <SocialLink social={instagram} />
+                    ) : (
+                      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted/80">
+                        Instagram link not added
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </div>
         </div>
       </div>
